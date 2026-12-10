@@ -1,0 +1,826 @@
+:root {
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --line: #e7e7e3;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --ink: #1f1f1f;
+  --soft: #efefec;
+  --run: #16a571;
+  --run-ink: #0c6b49;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+#app {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 24px);
+}
+
+/* header */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+}
+.title {
+  font-size: 17px;
+  font-weight: 600;
+}
+.icons {
+  display: flex;
+  gap: 4px;
+}
+.icon {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.icon:active {
+  background: var(--soft);
+}
+.icon svg {
+  width: 21px;
+  height: 21px;
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* controls */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+.pill {
+  height: 40px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+}
+.stepper button {
+  width: 40px;
+  height: 38px;
+  border: 0;
+  background: none;
+  font-size: 19px;
+  color: var(--ink);
+}
+.stepper button:disabled {
+  color: #c4c4c0;
+}
+.stepper span {
+  min-width: 64px;
+  text-align: center;
+}
+.when {
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.sun {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 2px 2px 8px;
+  min-height: 18px;
+}
+
+/* map */
+.map {
+  height: 42vh;
+  min-height: 260px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--soft);
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+.km {
+  background: #fff;
+  border: 1px solid #cfcfca;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 5px;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.mk {
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.mk.start {
+  width: 22px;
+  height: 22px;
+  background: var(--run);
+  border: 4px solid #fff;
+}
+.mk.finish,
+.mk.turn {
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border: 5px solid var(--run);
+}
+.mk.home {
+  width: 12px;
+  height: 12px;
+  background: #6b6b6b;
+  border: 2px solid #fff;
+}
+.mk.pin {
+  width: 20px;
+  height: 20px;
+  background: #1f1f1f;
+  border: 3px solid #fff;
+  cursor: grab;
+}
+
+/* card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 12px;
+}
+.card h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.secondary {
+  font-size: 13px;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.btn {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.btn.primary {
+  flex: 1;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.btn:active {
+  opacity: 0.8;
+}
+
+.steps {
+  margin-top: 6px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.step:first-child {
+  border-top: 0;
+}
+.step .label {
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 1px;
+}
+.step a {
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cues {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cues li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  font-size: 13px;
+  padding: 2px 0;
+}
+.cues .k {
+  color: var(--muted);
+}
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 28px 8px;
+}
+
+/* sheet (when picker) */
+.sheet {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.25);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2000;
+}
+.sheet .card {
+  width: 100%;
+  max-width: 430px;
+  border-radius: 16px 16px 0 0;
+  margin: 0;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+}
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+select {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0 10px;
+}
+
+/* settings & saved */
+.back {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 15px;
+  height: 44px;
+}
+.group {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-top: 12px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  min-height: 52px;
+}
+.item:first-child {
+  border-top: 0;
+}
+.item .stepper {
+  height: 36px;
+}
+.item .stepper button {
+  height: 34px;
+  width: 36px;
+}
+.seg {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.seg button {
+  border: 0;
+  background: var(--card);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.seg button.on {
+  background: var(--ink);
+  color: #fff;
+}
+.homemap {
+  height: 300px;
+  border-radius: 16px 16px 0 0;
+}
+.saved-item {
+  cursor: pointer;
+}
+.saved-item .name {
+  font-weight: 400;
+}
+.tag {
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 5px;
+  margin-left: 6px;
+}
+.link {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 6px 0;
+}
+h1.page {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 6px 0 0;
+}
+p.lead {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+/* ---------- map-first plan screen ---------- */
+body.mapmode #app {
+  max-width: none;
+  padding: 0;
+}
+body.mapmode {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.mapfull,
+.mapfull.maplibregl-map {
+  position: fixed;
+  inset: 0;
+  background: var(--soft);
+}
+.topbar {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+}
+.topbar > * {
+  pointer-events: auto;
+}
+.chip {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.chip.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.chip.round {
+  width: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.chip.round svg {
+  width: 19px;
+  height: 19px;
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tweakrow {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 54px);
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+}
+.tweakrow .chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: none;
+}
+.tweakrow .chips::-webkit-scrollbar {
+  display: none;
+}
+.bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+}
+.bottom .card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  border-radius: 18px 18px 0 0;
+  border-bottom: 0;
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 14px);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+}
+.bottom .card.empty {
+  padding: 24px 16px calc(env(safe-area-inset-bottom) + 24px);
+}
+.trip {
+  font-size: 15px;
+  margin-top: 8px;
+}
+.bottom .note {
+  margin-top: 6px;
+}
+.bottom .actions {
+  margin-top: 12px;
+}
+.bottom .actions .btn {
+  flex: 1;
+}
+
+.big {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 4px 0 2px;
+}
+/* start picker: a fixed pin, the map moves under it */
+.pickpin {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 42px;
+  margin: -42px 0 0 -14px;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+.pickpin path {
+  fill: #1f1f1f;
+}
+.pickpin circle {
+  fill: #fff;
+}
+body.picking .topbar {
+  visibility: hidden;
+}
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+/* map labels for docks you use */
+.tagmk {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.tagmk .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2f6fb0;
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  margin-left: -7px;
+}
+.tagmk .t {
+  background: #fff;
+  color: #1f1f1f;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.dockpop .maplibregl-popup-content {
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.dockpop b {
+  font-weight: 600;
+}
+.saved-link {
+  cursor: pointer;
+}
+
+/* top: minutes as one chip row, options and settings on the right */
+.durs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+.durs button {
+  height: 32px;
+  min-width: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font-size: 15px;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.durs button.on {
+  background: var(--ink);
+  color: #fff;
+}
+.durs .chip {
+  box-shadow: none;
+  border: 0;
+  height: 32px;
+}
+.tb-right {
+  display: flex;
+  gap: 8px;
+}
+.chip.round.flag {
+  position: relative;
+}
+.chip.round.flag::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--run);
+  border: 2px solid #fff;
+}
+
+/* the route card: big title, numbers as icons, swipe for another */
+.deck {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 0 12px calc(env(safe-area-inset-bottom) + 12px);
+}
+.deck .ghost {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: -7px;
+  bottom: calc(env(safe-area-inset-bottom) + 20px);
+  background: #fff;
+  border-radius: 24px;
+  transform: rotate(-2.5deg);
+  opacity: 0.65;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.bottom .card.runcard {
+  position: relative;
+  margin: 0;
+  border: 0;
+  border-radius: 24px;
+  padding: 16px 18px 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.2s;
+}
+.runcard.empty {
+  padding: 22px 18px;
+  color: var(--muted);
+}
+.runcard.drag {
+  transition: none;
+}
+.runcard.gone {
+  transform: translateX(-120%) rotate(-12deg) !important;
+  opacity: 0;
+  transition: transform 0.22s ease-in, opacity 0.22s ease-in;
+}
+.runcard.enter {
+  animation: dealin 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+@keyframes dealin {
+  from {
+    transform: translateX(40%) rotate(6deg);
+    opacity: 0;
+  }
+}
+.runcard .kind {
+  font-size: 13px;
+  color: var(--run-ink);
+}
+.runcard .title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 2px;
+}
+.runcard svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.runcard .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  margin-top: 12px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.runcard .stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.runcard .stats svg {
+  color: var(--muted);
+}
+.runcard .legs {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+  max-height: 42vh;
+  overflow-y: auto;
+  cursor: default;
+}
+.runcard .leg {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: start;
+  padding: 8px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+.runcard .leg svg {
+  color: var(--run);
+  margin-top: 2px;
+}
+.runcard .leg b {
+  font-weight: 600;
+}
+.runcard .leg .secondary {
+  margin-top: 2px;
+}
+.runcard [data-leg] {
+  color: var(--muted);
+}
+.runcard .dir {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.runcard .note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0 26px;
+}
+.runcard .link.quiet {
+  margin: 8px 0 0 26px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.runcard .swipe {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.runcard .swipe button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+.runcard #save.on {
+  color: #d4452f;
+}
+.runcard #save.on svg {
+  fill: currentColor;
+}
+.runcard #save.pop svg {
+  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.6);
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runcard.enter,
+  .runcard #save.pop svg {
+    animation: none;
+  }
+}
+
+/* map key: top left, under the minutes; tap to fold */
+.mapkey {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 58px);
+  left: 12px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px 8px 6px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text);
+  text-align: left;
+}
+.mapkey[hidden] {
+  display: none;
+}
+.mapkey span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.mapkey svg {
+  width: 28px;
+  height: 14px;
+  flex: none;
+  fill: none;
+}
+.mapkey.closed {
+  padding: 6px 12px;
+  color: var(--muted);
+}
+.tweakrow:not([hidden]) ~ .mapkey,
+body.picking .mapkey {
+  display: none;
+}

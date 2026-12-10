@@ -1,0 +1,25 @@
+# Places no run segment may use. Checked at build time.
+# polygon: no length inside. circle: no length inside. line: may cross (<= 60 m inside a 30 m buffer), never run along.
+
+zones:
+  - id: Z1
+    why: Moss Park / Allan Gardens / Dundas & Sherbourne / George St shelters
+    polygon: [[43.6512, -79.3725], [43.6538, -79.3634], [43.6645, -79.3679], [43.6621, -79.3762]]
+  - id: Z2
+    why: Yonge-Dundas crowds
+    polygon: [[43.6522, -79.3815], [43.6535, -79.3760], [43.6605, -79.3792], [43.6590, -79.3846]]
+  - id: Z3
+    why: Chinatown / Kensington, narrow and packed
+    polygon: [[43.6485, -79.4040], [43.6496, -79.3915], [43.6575, -79.3953], [43.6565, -79.4070]]
+  - id: Z4
+    why: Distillery District interior
+    circle: { center: [43.6503, -79.3595], radius: 160 }
+  - id: L1
+    why: Queen St W, University to Bathurst, narrow sidewalks
+    line: [[43.6505, -79.3867], [43.6485, -79.4040]]
+  - id: L2
+    why: King St W, Bay to Bathurst, crowded and narrow
+    line: [[43.6485, -79.3806], [43.6440, -79.4025]]
+  - id: L3
+    why: Front St, York to Yonge, Union Station crowds
+    line: [[43.6450, -79.3830], [43.6463, -79.3775]]

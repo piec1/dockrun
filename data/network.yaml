@@ -1,0 +1,66 @@
+# Dockrun route network. Source of truth, edited by hand.
+# Nodes: approximate coordinates; the build snaps them to the nearest walkable way.
+# Segments: run both ways. lit: false = daytime only. rush: true = skipped in weekday rush.
+# group: segments in one group feel like one path; switching groups costs weight.
+# One group = one obvious line you can follow without thinking. A run uses at most two (one turn).
+# corridor: street/path names the route should mostly follow (used by the corridor check).
+# via: optional [lat, lon] waypoints that pull the route onto the corridor.
+
+nodes:
+  HUMBER:   { name: Humber Bay Arch Bridge, at: [43.6316, -79.4716] }
+  SUNNY:    { name: Sunnyside Pavilion, at: [43.6376, -79.4555] }
+  MBELL:    { name: Marilyn Bell Park, at: [43.6338, -79.4330] }
+  ONTPL:    { name: Ontario Place, at: [43.6300, -79.4135] }
+  CORON:    { name: Coronation Park, at: [43.6335, -79.4045] }
+  BATH:     { name: Bathurst Quay, at: [43.6365, -79.3990] }
+  MUSIC:    { name: Music Garden, at: [43.6375, -79.3945] }
+  HTO:      { name: HTO Park, at: [43.6395, -79.3875] }
+  HFC:      { name: Harbourfront Centre, at: [43.6390, -79.3810] }
+  FERRY:    { name: Ferry Terminal, at: [43.6405, -79.3755] }
+  SUGAR:    { name: Sugar Beach, at: [43.6430, -79.3670] }
+  SHERB:    { name: Sherbourne Common, at: [43.6455, -79.3640] }
+  PARL:     { name: Parliament Slip, at: [43.6470, -79.3590] }
+  CHERRY:   { name: Cherry & Lake Shore, at: [43.6483, -79.3565] }
+  CBEACH:   { name: Cherry Beach, at: [43.6370, -79.3445] }
+  CORKTOWN: { name: Corktown Common, at: [43.6552, -79.3530] }
+  GERRARD:  { name: Lower Don at Gerrard, at: [43.6680, -79.3575] }
+  POTTERY:  { name: Pottery Rd (Brick Works), at: [43.6850, -79.3615] }
+  LESLIE:   { name: Leslie St at the lake, at: [43.6585, -79.3255] }
+  WOODBINE: { name: Woodbine Beach, at: [43.6625, -79.3075] }
+  BALMY:    { name: Balmy Beach, at: [43.6698, -79.2885] }
+  HQWAY:    { name: The Queensway (Humber trail), at: [43.6362, -79.4818] }
+  OLDMILL:  { name: Old Mill, at: [43.6497, -79.4935] }
+  QPARK:    { name: Queen's Park, at: [43.6600, -79.3905] }
+
+# How each line reads on the card: "<Dir> <phrase> to <finish>".
+lines:
+  waterfront: along the water
+  cherry: on Cherry St
+  don: on the Lower Don Trail
+  humber: on the Humber trail
+  queenspark: around Queen's Park
+
+segments:
+  - { id: W1, group: waterfront, from: HUMBER, to: SUNNY, lit: false, rush: false, corridor: [Martin Goodman Trail, Waterfront Trail], fwd: east along the waterfront trail, rev: west along the trail to the Humber Bay Arch Bridge }
+  - { id: W2, group: waterfront, from: SUNNY, to: MBELL, lit: false, rush: false, corridor: [Martin Goodman Trail, Waterfront Trail], fwd: east along the trail by the lake, rev: west along the trail to Sunnyside }
+  - { id: W3, group: waterfront, from: MBELL, to: ONTPL, lit: false, rush: false, corridor: [Martin Goodman Trail, Waterfront Trail], fwd: east along the trail toward Ontario Place, rev: west along the trail to Marilyn Bell Park }
+  - { id: W4, group: waterfront, from: ONTPL, to: CORON, lit: true, rush: false, corridor: [Waterfront, Martin Goodman Trail, Waterfront Trail, Lake Shore Boulevard West], fwd: east along the trail beside Lake Shore, rev: west along the trail beside Lake Shore }
+  - { id: W5, group: waterfront, from: CORON, to: BATH, lit: true, rush: false, corridor: [Waterfront, Martin Goodman Trail, Waterfront Trail, Queens Quay West], fwd: east through Coronation Park by the water, rev: west through Coronation Park }
+  - { id: W6, group: waterfront, from: BATH, to: MUSIC, lit: true, rush: false, corridor: [Waterfront, Queens Quay West, Martin Goodman Trail], fwd: east along the Queens Quay promenade, rev: west along the Queens Quay promenade }
+  - { id: W7, group: waterfront, from: MUSIC, to: HTO, lit: true, rush: false, corridor: [Waterfront, Queens Quay West, Martin Goodman Trail], fwd: east along the promenade, rev: west along the promenade }
+  - { id: W8, group: waterfront, from: HTO, to: HFC, lit: true, rush: false, corridor: [Waterfront, Queens Quay West, Martin Goodman Trail], fwd: east along the promenade, rev: west along the promenade }
+  - { id: W9, group: waterfront, from: HFC, to: FERRY, lit: true, rush: false, corridor: [Waterfront, Queens Quay West, Martin Goodman Trail], fwd: east along the promenade, rev: west along the promenade }
+  - { id: W10, group: waterfront, from: FERRY, to: SUGAR, lit: true, rush: false, corridor: [Waterfront, Queens Quay West, Queens Quay East, Martin Goodman Trail], fwd: east along the promenade, rev: west along the promenade }
+  - { id: W11, group: waterfront, from: SUGAR, to: SHERB, lit: true, rush: false, corridor: [Waterfront, Queens Quay East, Martin Goodman Trail], fwd: east along the promenade, rev: west along the promenade }
+  - { id: W12, group: waterfront, from: SHERB, to: PARL, lit: true, rush: false, corridor: [Waterfront, Queens Quay East, Martin Goodman Trail], fwd: east to the end of Queens Quay, rev: west along Queens Quay }
+  - { id: E1, group: waterfront, from: PARL, to: CHERRY, lit: false, rush: false, verify: true, corridor: [Queens Quay East, Lake Shore Boulevard East, Martin Goodman Trail, Cherry Street], fwd: east to Cherry St, rev: west back to Queens Quay }
+  - { id: E4, group: waterfront, from: CHERRY, to: LESLIE, lit: true, rush: false, verify: true, corridor: [Martin Goodman Trail, Waterfront Trail, Lake Shore Boulevard East, Lake Shore Boulevard Recreational Trail, Waterfront Recreational Trail], fwd: east along the trail beside Lake Shore, rev: west along the trail beside Lake Shore }
+  - { id: E5, group: waterfront, from: LESLIE, to: WOODBINE, lit: false, rush: false, verify: true, corridor: [Martin Goodman Trail, Waterfront Trail, Lake Shore Boulevard East, Lake Shore Boulevard Recreational Trail, Waterfront Recreational Trail], fwd: east to Woodbine Beach, rev: west toward Leslie St }
+  - { id: E6, group: waterfront, from: WOODBINE, to: BALMY, lit: false, rush: false, verify: true, corridor: [Martin Goodman Trail, Waterfront Trail, Boardwalk, The Boardwalk, Waterfront Recreational Trail], fwd: east along the boardwalk, rev: west along the boardwalk }
+  - { id: H1, group: humber, from: HUMBER, to: HQWAY, lit: false, rush: false, verify: true, corridor: [Humber River Trail, Humber Trail, Waterfront Recreational Trail, Martin Goodman Trail], fwd: north up the Humber, rev: south down the Humber to the lake }
+  - { id: H2, group: humber, from: HQWAY, to: OLDMILL, lit: false, rush: false, verify: true, corridor: [Humber River Trail, Humber Trail, Humber River Recreational Trail], fwd: north up the Humber to Old Mill, rev: south down the Humber }
+  - { id: E2, group: cherry, from: CHERRY, to: CBEACH, lit: false, rush: false, verify: true, corridor: [Cherry Street, Martin Goodman Trail, Unwin Avenue], fwd: south on Cherry St to Cherry Beach, rev: north on Cherry St }
+  - { id: E3, group: cherry, from: CHERRY, to: CORKTOWN, lit: true, rush: false, via: [[43.6503, -79.3568], [43.6514, -79.3568]], corridor: [Cherry Street, Front Street East, Bayview Avenue], fwd: north on Cherry St into the West Don Lands, rev: south on Cherry St }
+  - { id: D1, group: don, from: CORKTOWN, to: GERRARD, lit: false, rush: false, verify: true, corridor: [Lower Don, Lower Don Trail, Don Valley Trail, Lower Don River Trail], fwd: north on the Lower Don Trail, rev: south on the Lower Don Trail }
+  - { id: D2, group: don, from: GERRARD, to: POTTERY, lit: false, rush: false, verify: true, via: [[43.67407, -79.36212], [43.6780, -79.3633], [43.68198, -79.36465]], corridor: [Lower Don, Lower Don Trail, Don Valley Trail, Lower Don River Trail, Pottery Road], fwd: north on the Lower Don Trail to the Brick Works, rev: south on the Lower Don Trail }
+  - { id: U2, group: queenspark, from: QPARK, to: QPARK, lit: true, rush: false, loop: true, via: [[43.6635, -79.3938], [43.6668, -79.3928], [43.6640, -79.3897]], corridor: [Queen's Park, "Queen's Park Crescent West", "Queen's Park Crescent East"], fwd: once around Queen's Park, rev: once around Queen's Park }
